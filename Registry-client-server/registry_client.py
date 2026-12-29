@@ -15,8 +15,8 @@ if "server_ip" in registryValues:
     serverIp = registryValues["server_ip"]
     serverPort = registryValues["server_port"]
 else:
-    serverIp = input("Server IP: ")
-    serverPort = int(input("Server PORT: "))
+    serverIp = "127.0.0.1"
+    serverPort = 5000
     winreg.SetValueEx(registryKey, "server_ip", 0, winreg.REG_SZ, serverIp)
     winreg.SetValueEx(registryKey, "server_port", 0, winreg.REG_DWORD, serverPort)
 
