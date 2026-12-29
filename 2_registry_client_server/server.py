@@ -41,6 +41,10 @@ while True:
         winreg.SetValueEx(registryKey, clientIp, 0, winreg.REG_DWORD, callCount)
 
         # מחזירים ללקוח כמה פעמים הוא קרא לשרת
-        clientConnection.send(str(callCount).encode())
+        try:
+            clientConnection.send(str(callCount).encode())
+        except ConnectionError:
+            # הלקוח נסגר לפני שהספקנו לענות לו
+            break
 
     clientConnection.close()
