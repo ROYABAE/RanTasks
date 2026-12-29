@@ -12,16 +12,10 @@ namespace Infra
             // טוענים את ה-DLL בזמן שהתוכנה כבר רצה. זה ה-reflection.
             Assembly dll = Assembly.LoadFrom(dllPath);
 
-            // עוברים על כל המחלקות שיש ב-DLL
+            // מחפשים ב-DLL מחלקה שמממשת את IDrawer, ויוצרים ממנה אובייקט
             foreach (Type type in dll.GetTypes())
-            {
-                // האם המחלקה הזו מממשת את IDrawer?
                 if (typeof(IDrawer).IsAssignableFrom(type))
-                {
-                    // כמו new, רק שאת סוג המחלקה גילינו עכשיו
                     return (IDrawer)Activator.CreateInstance(type);
-                }
-            }
 
             throw new Exception("No drawer was found in " + dllPath);
         }

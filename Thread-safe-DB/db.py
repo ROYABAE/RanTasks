@@ -4,35 +4,27 @@ import pickle
 
 # המחלקה הזו רק שומרת נתונים בקובץ. היא לא יודעת כלום על threads.
 class DB:
-    NOT_FOUND = "not found"
-
     def __init__(self, path):
         self.path = path
         self.data = {}
-
-        # אם הקובץ כבר קיים, טוענים ממנו את הנתונים
-        if os.path.exists(self.path):
-            file = open(self.path, "rb")
-            self.data = pickle.load(file)
-            file.close()
+        if os.path.exists(path):
+            with open(path, "rb") as file:
+                self.data = pickle.load(file)
 
     def save(self):
-        file = open(self.path, "wb")
-        pickle.dump(self.data, file)
-        file.close()
+        with open(self.path, "wb") as file:
+            pickle.dump(self.data, file)
 
     def Read(self, key):
-        if key in self.data:
-            return self.data[key]
-        return DB.NOT_FOUND
+        return self.data.get(key, "not found")
 
-    # מוסיפה מפתח חדש. אם המפתח כבר קיים, לא קורה כלום.
+    # מוסיפה רק מפתח חדש
     def Write(self, key, value):
         if key not in self.data:
             self.data[key] = value
             self.save()
 
-    # משנה מפתח קיים. אם המפתח לא קיים, לא קורה כלום.
+    # משנה רק מפתח קיים
     def Update(self, key, value):
         if key in self.data:
             self.data[key] = value
